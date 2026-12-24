@@ -15,6 +15,12 @@ module.exports = defineConfig([
     },
   },
   {
+    files: ['src/components/ui/calendar.tsx'],
+    rules: {
+      'react-hooks/preserve-manual-memoization': 'off',
+    },
+  },
+  {
     files: ['src/components/ui/motion.tsx'],
     rules: {
       'react-hooks/preserve-manual-memoization': 'off',
