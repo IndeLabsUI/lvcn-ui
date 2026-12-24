@@ -94,6 +94,12 @@ jobs:
           pnpm --filter lvcn-ui registry:check
           pnpm --filter lvcn-ui exec node scripts/validate-all-registry-channels.cjs
 
+      - name: Upgrade npm for Trusted Publishing & Provenance
+        if: steps.meta.outputs.already_published == 'false'
+        run: |
+          npm install -g npm@11
+          npm --version
+
       - name: Publish to npm
         if: steps.meta.outputs.already_published == 'false'
         working-directory: packages/lvcn
@@ -102,10 +108,8 @@ jobs:
           DIST_TAG: ${{ steps.meta.outputs.dist_tag }}
         run: |
           if [ -n "$NPM_TOKEN" ]; then
+            trap 'rm -f "${RUNNER_TEMP}/.npmrc"' EXIT
             echo "//registry.npmjs.org/:_authToken=${NPM_TOKEN}" > "${RUNNER_TEMP}/.npmrc"
             export NPM_CONFIG_USERCONFIG="${RUNNER_TEMP}/.npmrc"
-            npm publish --tag "$DIST_TAG" --access public --provenance --ignore-scripts
-            rm -f "${RUNNER_TEMP}/.npmrc"
-          else
-            npm publish --tag "$DIST_TAG" --access public --provenance --ignore-scripts
           fi
+          npm publish --tag "$DIST_TAG" --access public --provenance --ignore-scripts

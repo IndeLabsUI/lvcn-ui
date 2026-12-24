@@ -18,7 +18,7 @@
   ],
   "repository": {
     "type": "git",
-    "url": "https://github.com/balakowshik31/ui.git",
+    "url": "https://github.com/IndeLabsUI/lvcn-ui.git",
     "directory": "packages/lvcn"
   },
   "homepage": "https://lvcn.vercel.app",
