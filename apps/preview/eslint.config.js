@@ -1,8 +1,12 @@
+// https://docs.expo.dev/guides/using-eslint/
 const { defineConfig } = require('eslint/config');
 const expoConfig = require('eslint-config-expo/flat');
 
 module.exports = defineConfig([
   expoConfig,
+  {
+    ignores: ['dist/*'],
+  },
   {
     files: [
       'src/app/_layout.web.tsx',
@@ -12,6 +16,15 @@ module.exports = defineConfig([
     ],
     rules: {
       'react-hooks/set-state-in-effect': 'off',
+    },
+  },
+  {
+    files: [
+      'src/components/design-system/icons/tabler.tsx',
+      'src/components/design-system/icons/phosphor.tsx',
+    ],
+    rules: {
+      'import/no-unresolved': 'off',
     },
   },
   {
@@ -34,12 +47,6 @@ module.exports = defineConfig([
     rules: {
       'react-hooks/refs': 'off',
       'react-hooks/purity': 'off',
-    },
-  },
-  {
-    files: ['src/components/design-system/icons/tabler.tsx'],
-    rules: {
-      'import/no-unresolved': 'off',
     },
   },
 ]);
