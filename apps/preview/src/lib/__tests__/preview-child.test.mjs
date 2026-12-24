@@ -7,7 +7,7 @@
  * Deterministic by construction: no DOM, no real iframe, no wall-clock waiting.
  *
  * Run with the Node test runner (no new dependencies), from the repository root:
- *   node --test apps/preview/src/lib/__tests__/preview-child.test.mjs
+ *   node --experimental-strip-types --test apps/preview/src/lib/__tests__/preview-child.test.mjs
  */
 import assert from 'node:assert/strict';
 import test from 'node:test';
