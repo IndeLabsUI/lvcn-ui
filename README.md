@@ -4,12 +4,12 @@ Accessible, customizable UI components for **Expo and React Native**, built for 
 
 Inspired by [shadcn/ui](https://ui.shadcn.com), `lvcn` (`lvcn-ui`) copies component source straight into your repository so you own the code, styling, motion, and design tokens with zero black-box lock-in.
 
-![Version](https://img.shields.io/badge/lvcn--ui-0.2.0--beta.0-blue)
+![Version](https://img.shields.io/badge/lvcn--ui-0.2.0-blue)
 ![Expo SDK](https://img.shields.io/badge/Expo%20SDK-58%20%7C%2057%20%7C%2054-000020)
 ![Node](https://img.shields.io/badge/Node.js-%E2%89%A522.18.0-339933)
 ![License](https://img.shields.io/badge/License-MIT-green)
 
-> **Beta (`0.2.0-beta.0`):** The `@beta` channel uses `https://lvcn.vercel.app/r/beta` and defaults to **Expo SDK 58**. APIs and `@expo/ui` wrappers are under active development.
+> **Channels:** `lvcn-ui` (`latest`, **`0.2.0`**) defaults to **Expo SDK 58** using the stable `rn-primitives` registry (`https://lvcn.vercel.app/r`). The **`@beta`** channel (`lvcn-ui@beta`, `0.2.0-beta.0`) resolves from `https://lvcn.vercel.app/r/beta` and includes the **`@expo/ui` beta base** and `motion`.
 
 ---
 
@@ -32,14 +32,14 @@ Inspired by [shadcn/ui](https://ui.shadcn.com), `lvcn` (`lvcn-ui`) copies compon
 ### Initialize a project
 
 ```sh
-# npx (beta channel, defaults to Expo SDK 58)
-npx lvcn-ui@beta init
+# npx (latest, defaults to Expo SDK 58 + stable rn-primitives registry)
+npx lvcn-ui init
 
 # pnpm
-pnpm dlx lvcn-ui@beta init
+pnpm dlx lvcn-ui init
 
 # bun
-bunx --bun lvcn-ui@beta init
+bunx --bun lvcn-ui init
 
 # Expo SDK 58 + Uniwind + @expo/ui beta base (requires Expo SDK 56+)
 npx lvcn-ui@beta init --engine uniwind --expo-version 58 --base expo-ui

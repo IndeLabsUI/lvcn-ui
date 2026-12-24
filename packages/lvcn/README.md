@@ -1,6 +1,6 @@
 # lvcn-ui
 
-> **Beta (`0.2.0-beta.0`):** The `@beta` channel is under active development and resolves from `https://lvcn.vercel.app/r/beta` by default. APIs and `@expo/ui` wrappers may change.
+> **Release channels:** `lvcn-ui` (`latest`, **`0.2.0`**) defaults to **Expo SDK 58** with the stable `rn-primitives` registry (`https://lvcn.vercel.app/r`). The **`@beta`** tag (`lvcn-ui@beta`, currently `0.2.0-beta.0`) resolves from `https://lvcn.vercel.app/r/beta` and includes the **`@expo/ui` base** (SwiftUI / Jetpack Compose) and `motion`.
 
 `lvcn-ui` is the CLI for **lvcn** — accessible, customizable UI components for **Expo & React Native**, built for Tailwind-based styling systems (**NativeWind** and **Uniwind**), with an optional native **`@expo/ui` beta base** (SwiftUI on iOS, Jetpack Compose on Android).
 
@@ -17,44 +17,44 @@ You don't need to install anything globally — run it with your package manager
 Sets up configuration (`lvcn.json`), theme tokens, font loading, portal host, and styling configs.
 
 ```sh
-# Current beta release (uses r/beta and defaults to Expo SDK 58)
-npx lvcn-ui@beta init
+# Stable release (Expo SDK 58 + existing rn-primitives components from /r)
+npx lvcn-ui init
 
 # pnpm
-pnpm dlx lvcn-ui@beta init
+pnpm dlx lvcn-ui init
 
 # bun
-bunx --bun lvcn-ui@beta init
+bunx --bun lvcn-ui init
 ```
 
-Choose a specific Expo SDK template (`58` default, `57`, or legacy `54`), style engine (`nativewind` or `uniwind`), preset, or primitive base:
+Choose a specific Expo SDK template (`58` default, `57`, or legacy `54`), style engine (`nativewind` or `uniwind`), preset, or primitive base (the `@expo/ui` base lives on the `@beta` channel):
 
 ```sh
 # Expo SDK 58 + Uniwind + @expo/ui beta base (requires Expo SDK 56+)
 npx lvcn-ui@beta init --engine uniwind --expo-version 58 --base expo-ui
 
 # Legacy Expo SDK 54 (rn-primitives only; @expo/ui requires SDK 56+)
-npx lvcn-ui@beta init --expo-version 54
+npx lvcn-ui init --expo-version 54
 
 # Apply a shareable preset code, named preset, or style during init
-npx lvcn-ui@beta init --preset nova
+npx lvcn-ui init --preset nova
 ```
 
 ### Add components & blocks
 
 ```sh
 # Single component
-npx lvcn-ui@beta add button
+npx lvcn-ui add button
 
 # Multiple components
-npx lvcn-ui@beta add input select checkbox
+npx lvcn-ui add input select checkbox
 
-# Install the native @expo/ui variant (Expo SDK 56+, beta)
+# Install the native @expo/ui variant (Expo SDK 56+, @beta channel)
 # Components without a native variant automatically fall back to rn-primitives.
 npx lvcn-ui@beta add switch slider picker --base expo-ui
 
 # Add a pre-composed block
-npx lvcn-ui@beta add dashboard-01 login-04 stats-01
+npx lvcn-ui add dashboard-01 login-04 stats-01
 ```
 
 Running `add` with no arguments opens an interactive multi-select of all available components.
@@ -112,7 +112,7 @@ GitHub Actions (`.github/workflows/publish-cli.yml`) verifies and publishes `lvc
 ## Links
 
 - Documentation: https://lvcn.vercel.app
-- Repository: https://github.com/balakowshik31/ui
+- Repository: https://github.com/IndeLabsUI/lvcn-ui
 
 ## License
 
