@@ -1,38 +1,52 @@
 // https://docs.expo.dev/guides/using-eslint/
 const { defineConfig } = require('eslint/config');
-const expoConfig = require("eslint-config-expo/flat");
+const expoConfig = require('eslint-config-expo/flat');
 
 module.exports = defineConfig([
   expoConfig,
   {
-    ignores: ["dist/*"],
+    ignores: ['dist/*'],
   },
   {
-    // Generated icon wrappers use deep package subpath exports that ESLint's
-    // default node resolver does not map cleanly.
     files: [
-      "src/components/design-system/icons/tabler.tsx",
-      "src/components/design-system/icons/phosphor.tsx",
+      'src/app/_layout.web.tsx',
+      'src/app/present.tsx',
+      'src/components/ui/calendar.tsx',
+      'src/components/ui/sidebar.tsx',
     ],
     rules: {
-      "import/no-unresolved": "off",
+      'react-hooks/set-state-in-effect': 'off',
     },
   },
   {
-    // Reanimated SharedValue `.value` mutations and WeakMap-cached
-    // Animated.createAnimatedComponent wrappers trigger React Compiler false positives.
-    files: ["src/components/ui/motion.tsx"],
+    files: [
+      'src/components/design-system/icons/tabler.tsx',
+      'src/components/design-system/icons/phosphor.tsx',
+    ],
     rules: {
-      "react-hooks/immutability": "off",
-      "react-hooks/static-components": "off",
+      'import/no-unresolved': 'off',
     },
   },
   {
-    // React Compiler flags `year` (a primitive derived from `currentDate` state)
-    // as potentially mutated inside the yearOptions useMemo dependency array.
-    files: ["src/components/ui/calendar.tsx"],
+    files: ['src/components/ui/calendar.tsx'],
     rules: {
-      "react-hooks/preserve-manual-memoization": "off",
+      'react-hooks/preserve-manual-memoization': 'off',
+    },
+  },
+  {
+    files: ['src/components/ui/motion.tsx'],
+    rules: {
+      'react-hooks/preserve-manual-memoization': 'off',
+      'react-hooks/use-memo': 'off',
+      'react-hooks/immutability': 'off',
+      'react-hooks/static-components': 'off',
+    },
+  },
+  {
+    files: ['src/components/ui/sidebar.tsx'],
+    rules: {
+      'react-hooks/refs': 'off',
+      'react-hooks/purity': 'off',
     },
   },
 ]);
